@@ -112,7 +112,7 @@ async function handler(req, res) {
     const { data, error } = await resend.emails.send({
       from: fromEmail,
       to: toEmail,
-      reply_to: senderEmail,
+      replyTo: senderEmail,
       subject: "Message from portfolio site",
       html: emailHtml,
     });
