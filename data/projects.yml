@@ -1,8 +1,8 @@
 # Portfolio projects. `image` is relative to static/images/ (also mounted into assets/images for resizing).
 - title: Gemini AI Council
-  description: An autonomous multi-agent portfolio intelligence system. Using parallel sub-agents, it runs live market scans, consensus debates, and outputs risk-compliant payloads.
-  tags: [Gemini API, Agentic AI, Python, yfinance]
-  image: chat_overlay_mockup.png
+  description: A human-supervised investing dashboard with a Gemini-powered AI Council. Deterministic Python analytics, live risk alerts and Colab GPU workers (FinBERT SEC filing scans) brief the Council, and every investment decision stays with the owner.
+  tags: [Gemini API, Agentic AI, Python, FastAPI, Google Colab, JavaScript]
+  image: gem_ai_council.png
   github: https://github.com/nordicirish/gemini_cli_subagent_system
 - title: ImageGenie
   description: Image Genie is a full-stack app for AI text-to-image generation using React, Next.js, TypeScript, and OpenAI's DALL-E API. Users can download generated images.
