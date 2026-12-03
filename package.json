@@ -23,5 +23,9 @@
     "postcss-cli": "latest",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
+  },
+  "overrides": {
+    "tar": "^8.0.0",
+    "adm-zip": "^0.6.1"
   }
 }
