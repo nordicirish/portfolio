@@ -12,7 +12,7 @@ disableKinds = ["taxonomy", "term", "RSS", "section"]
 
 [params]
   description = "Roger Graham is a skilled full-stack developer based in Tampere, Finland, with expertise in React, Next.js, Vue, TypeScript, Tailwind, Prisma, and more. Available for hire, Roger offers a strong background in cloud technologies like AWS and Azure, with experience in agile methodologies like Scrum"
-  # Serverless contact endpoint (Vercel Function in api/sendEmail.ts)
+  # Serverless contact endpoint (Vercel Function in api/sendEmail.js)
   contactEndpoint = "/api/sendEmail"
 
 # English only for now. Add [languages.fi] + i18n/fi.yaml to enable Finnish.

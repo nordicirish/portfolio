@@ -2,18 +2,6 @@ export function initTheme(): void {
   const toggleBtn = document.getElementById("theme-toggle");
   if (!toggleBtn) return;
 
-  const getPreferredTheme = (): "light" | "dark" => {
-    try {
-      const stored = localStorage.getItem("theme");
-      if (stored === "dark" || stored === "light") {
-        return stored;
-      }
-    } catch {
-      // Ignore localStorage errors
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  };
-
   const applyTheme = (theme: "light" | "dark", persist = false): void => {
     if (theme === "dark") {
       document.documentElement.classList.add("dark");

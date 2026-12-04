@@ -11,7 +11,7 @@ Migrated from Next.js to **Hugo Extended** with zero visual drift, identical mic
 - **Hugo Extended (v0.168+)**: Fast static site generator compiling modular HTML templates.
 - **Tailwind CSS v3**: Utility-first styling via PostCSS and Hugo Pipes.
 - **TypeScript**: Lightweight vanilla client scripts bundled via Hugo's built-in ESBuild pipeline (`assets/js/`).
-- **Resend**: Serverless email dispatch for contact inquiries ([api/sendEmail.ts](api/sendEmail.ts) on Vercel Functions).
+- **Resend**: Serverless email dispatch for contact inquiries ([api/sendEmail.js](api/sendEmail.js) on Vercel Functions).
 - **Self-Hosted Montserrat**: Variable WOFF2 font hosted locally in `assets/fonts/` (GDPR and Traficom privacy compliant).
 
 ---
@@ -34,7 +34,7 @@ This repository utilizes structured agent directives in [`AGENTS.md`](AGENTS.md)
 
 - **Lighthouse 100/100 & Zero Forced Reflow Mandate**:
   - Eliminates layout thrashing by strictly separating geometric read phases (`getBoundingClientRect`, `offsetWidth`, etc.) from style mutations.
-  - Enforces precomputed coordinate caches (`pillPositions`) for navbar tracking recomputed only on window `resize`, `load`, and font readiness, rather than querying layout geometry on continuous scroll events.
+  - Uses embedded per-link `[data-desktop-pill]` and `[data-mobile-pill]` spans toggled via `hidden` in `assets/js/scroll-spy.ts` and `layouts/partials/header.html`, achieving zero geometry reads and zero forced reflows.
   - Mandates explicit image aspect ratios (`width` and `height`), WebP conversion via Hugo Pipes PostCSS, and lazy loading to maintain CLS = 0.
 - **Architectural Mapping & Data Decoupling**:
   - Decouples presentation templates (`layouts/`), structured YAML content (`data/`), static assets (`static/`), and asset-pipeline sources (`assets/`).
@@ -115,4 +115,4 @@ The repository includes a custom [vercel.json](vercel.json) configured for stati
 - **Framework**: Other / None (`"framework": null`)
 - **Build Command**: `npm run build`
 - **Output Directory**: `public`
-- **Serverless Functions**: [api/sendEmail.ts](api/sendEmail.ts) automatically deployed as an Edge/Node function
+- **Serverless Functions**: [api/sendEmail.js](api/sendEmail.js) automatically deployed as an Edge/Node function

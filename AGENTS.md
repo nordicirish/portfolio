@@ -34,7 +34,7 @@ Maintain complete aesthetic excellence, zero visual regressions, robust serverle
 - **Separate Read & Write Phases:** Never read geometric layout properties (`getBoundingClientRect()`, `offsetWidth`, `offsetHeight`, `offsetTop`, `offsetParent`, `clientWidth`, `clientHeight`, `scrollWidth`) immediately after mutating DOM styles or class lists.
 - **No Synchronous Geometry Queries on Scroll:**
   - Never call `getBoundingClientRect()` inside tight scroll listeners or loops.
-  - Navbar pill positioning must use pre-measured, cached coordinate maps (`pillPositions`), re-measured strictly on window `resize`, `load`, and `document.fonts.ready`.
+  - Navbar pill positioning uses embedded per-link `[data-desktop-pill]` and `[data-mobile-pill]` spans in `layouts/partials/header.html` toggled via `hidden` in `assets/js/scroll-spy.ts` with zero geometry reads.
   - Project card and timeline entrance animations must batch all reads in a single pass before applying style updates, or leverage `IntersectionObserver` instead of continuous scroll measurements.
 - **Never Force Layout Flushes:** Banned pattern: `void element.offsetHeight;` to trigger transition restarts. Use `requestAnimationFrame` timing queues instead.
 
@@ -92,7 +92,7 @@ portfolio/
 │   ├── js/
 │   │   ├── main.ts              # Bundled client script entry point
 │   │   ├── theme.ts             # Dark/Light mode toggle & persistence
-│   │   ├── scroll-spy.ts        # Pre-measured navbar pill & intersection observer
+│   │   ├── scroll-spy.ts        # Zero-reflow navbar pill & intersection observer
 │   │   ├── animations.ts        # Batched 3D flips and card progression
 │   │   └── contact.ts           # Async form submission & toast notification logic
 │   └── fonts/                   # Self-hosted Montserrat WOFF2 files
