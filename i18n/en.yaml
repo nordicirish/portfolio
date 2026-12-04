@@ -22,13 +22,16 @@ experienceHeading: My Experience
 contactHeading: Contact Me
 contactIntro: Please use the form below to get in touch.
 emailLabel: Your email
+emailPlaceholder: you@example.com
 messageLabel: Your message
+messagePlaceholder: Tell me about your project or role...
 honeypotLabel: Leave this field empty
-submit: Submit
-submitAria: Submit the message
+submit: Send message
+submitAria: Send message
+sending: Sending message...
 emailSent: Email sent successfully!
-invalidEmail: Invalid sender email
-invalidMessage: Invalid message
+invalidEmail: Please enter a valid email address.
+invalidMessage: Please enter a message before sending.
 genericError: Something went wrong. Please try again later.
 toggleTheme: Toggle theme
 toggleThemeAria: Toggle the current theme

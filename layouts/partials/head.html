@@ -17,17 +17,20 @@
 {{ end }}
 <meta name="twitter:card" content="summary_large_image" />
 
-{{/* Apply theme + JS flag before first paint (prevents a light-mode flash). */}}
+{{/* Apply theme + JS flag before first paint (dark default unless explicitly switched to light). */}}
 <script>
   (function () {
     var d = document.documentElement;
     d.classList.add("js");
     try {
-      var t = localStorage.getItem("theme");
-      if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      if (localStorage.getItem("theme") === "light") {
+        d.classList.remove("dark");
+      } else {
         d.classList.add("dark");
       }
-    } catch (e) {}
+    } catch (e) {
+      d.classList.add("dark");
+    }
   })();
 </script>
 

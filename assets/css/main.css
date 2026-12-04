@@ -363,6 +363,14 @@ html.js .skill-hex:not(.is-inview) {
   to { transform: scale(1) rotate(45deg); opacity: 1; }
 }
 
+/* Contact form invalid state */
+#contact-form [aria-invalid="true"] {
+  border-color: #b91c1c !important;
+}
+html.dark #contact-form [aria-invalid="true"] {
+  border-color: #f87171 !important;
+}
+
 /* Respect users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   *,
