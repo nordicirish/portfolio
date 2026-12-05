@@ -13,14 +13,14 @@ social:
 intro:
   heading: Hello! I'm Roger Graham
   html: >-
-    I'm a <span class="hl-green">full-stack &amp; AI developer</span> specializing in
-    <span class="hl-blue-strong">React, Next.js, TypeScript, Tailwind, Prisma, PostgreSQL, AWS, Azure,
-    Vercel, Scrum, Gemini, OpenAI</span> and more...
+    I'm a <span class="hl-green">full-stack &amp; AI developer</span> in Tampere, Finland,
+    building production web apps and AI systems with
+    <span class="hl-blue-strong">TypeScript, Next.js, Python, Claude, Gemini, and OpenAI</span>.
 
 about:
   paragraphs:
     - >-
-      I'm a <span class="hl-blue">passionate</span> and <span class="hl-blue">driven</span>
+      I'm a passionate and driven
       <span class="hl-green">software developer</span> with a strong foundation in full-stack web
       development, honed through my studies at Tampere University of Applied Sciences and hands-on
       experience with BearIT and Futurice.

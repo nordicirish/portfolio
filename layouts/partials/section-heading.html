@@ -1,9 +1,10 @@
 {{- /* Port of components/section-heading.tsx. Context: heading text. */ -}}
 <h2
-  class="text-3xl font-medium capitalize mb-12 sm:mb-16 mx-auto text-center w-full max-w-[52rem] text-blue-700 dark:text-blue-400 tracking-wide leading-tight px-4 relative"
+  class="text-3xl sm:text-4xl font-bold tracking-tight capitalize mb-12 sm:mb-14 mx-auto text-center text-slate-900 dark:text-slate-50 px-4"
 >
   {{ . }}
   <span
-    class="absolute bottom-[-0.2rem] left-0 w-full h-[2px] sm:h-[2px] bg-gradient-to-r from-cyan-500 from-10% via-blue-700 via-50% to-cyan-500 to-90% dark:from-cyan-400 dark:from-10% dark:via-blue-400 dark:via-50% dark:to-cyan-400 dark:to-90%"
+    aria-hidden="true"
+    class="block mx-auto mt-3 h-[3px] w-24 rounded-full bg-blue-700 dark:bg-blue-500"
   ></span>
 </h2>

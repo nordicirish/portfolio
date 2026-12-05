@@ -1,39 +1,51 @@
 {{- /* Port of components/about-components/* */ -}}
 {{- $about := hugo.Data.site.about -}}
-<section id="About" data-spy-section data-desktop-threshold="0.75" class="rg-about-enter mb-28 text-center leading-8 sm:mb-32 scroll-mt-28 w-full">
+<section id="About" data-spy-section data-desktop-threshold="0.75" class="rg-about-enter mb-28 text-center sm:mb-32 scroll-mt-28 w-full">
   {{ partial "section-heading.html" (T "aboutHeading") }}
 
-  <div class="flex flex-wrap justify-center gap-3 md:gap-8">
+  <ul class="relative z-20 flex flex-wrap justify-center gap-3 md:gap-5 mb-3">
     {{- range hugo.Data.badges }}
       {{- $alt := .alt }}
       {{- $src := .src }}
       {{- $href := .href }}
-      <div
-        class="p-2 m-2 rounded-full outline-none focus:scale-110 hover:scale-110 active:scale-110 transition cursor-pointer bg-gray-200 hover:bg-gray-300 border dark:border dark:border-white/10 dark:bg-gray-700 dark:hover:bg-gray-600 shadow-light-mode dark:shadow-dark-mode"
-      >
-        <a href="{{ $href }}" target="_blank" rel="noopener noreferrer">
+      {{- $label := .label }}
+      <li>
+        <a
+          href="{{ $href }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative group ks-glass ks-glass-interactive inline-flex p-3.5 rounded-full hover:scale-105 focus-visible:scale-105 hover:z-30 focus-visible:z-30 active:scale-100 transition shadow-md"
+        >
           {{- $file := strings.TrimPrefix "/badges/" $src }}
           {{- with resources.Get (printf "badges/%s" $file) }}
-            {{- $w1 := .Resize "128x webp q92" }}
-            {{- $w2 := .Resize "256x webp q92" }}
-            <img src="{{ $w1.RelPermalink }}" srcset="{{ $w1.RelPermalink }} 1x, {{ $w2.RelPermalink }} 2x" alt="{{ $alt }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain" width="64" height="64" loading="lazy" decoding="async" />
+            {{- $w1 := .Resize "152x webp q85" }}
+            {{- $w2 := .Resize "304x webp q85" }}
+            <img src="{{ $w1.RelPermalink }}" srcset="{{ $w1.RelPermalink }} 1x, {{ $w2.RelPermalink }} 2x" alt="{{ $alt }}" class="w-16 h-16 sm:w-[4.75rem] sm:h-[4.75rem] object-contain" width="76" height="76" loading="lazy" decoding="async" />
           {{- else }}
-            <img src="{{ $src }}" alt="{{ $alt }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain" width="64" height="64" loading="lazy" decoding="async" />
+            <img src="{{ $src }}" alt="{{ $alt }}" class="w-16 h-16 sm:w-[4.75rem] sm:h-[4.75rem] object-contain" width="76" height="76" loading="lazy" decoding="async" />
+          {{- end }}
+          {{- with $label }}
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-md bg-slate-900 text-slate-50 dark:bg-slate-100 dark:text-slate-900 px-2.5 py-1 text-xs font-medium shadow-md opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              {{ . }}
+            </span>
           {{- end }}
         </a>
-      </div>
+      </li>
     {{- end }}
-  </div>
+  </ul>
 
-  <div class="flex flex-col text-left text-gray-800 dark:text-white/75 mt-8 mb-0 sm:px-10">
+  <div class="relative z-10 ks-glass rounded-2xl w-full max-w-[52rem] mx-auto p-6 sm:p-8 flex flex-col text-left leading-7 space-y-4 text-slate-700 dark:text-slate-300 mt-10 mb-0 shadow-lg dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
     {{- range $about.paragraphs }}
-      <p class="mb-3">{{ . | safeHTML }}</p>
+      <p>{{ . | safeHTML }}</p>
     {{- end }}
-    <p class="mb-0">
+    <p>
       {{ $about.closing | safeHTML }}
       <a
         href="#Contact"
-        class="text-blue-700 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-500 font-semibold underline"
+        class="text-blue-700 hover:text-blue-600 dark:text-sky-400 dark:hover:text-sky-300 font-semibold underline"
         aria-label="{{ T "letsConnectAria" }}"
       >
         {{ T "letsConnect" }}</a

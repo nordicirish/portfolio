@@ -1,33 +1,41 @@
 {{- /* Port of components/project.tsx. Scroll-linked scale/opacity is applied by assets/js/animations.ts. */ -}}
 {{- $title := .title -}}
 <div class="group mb-8 md:mb-12 last:mb-0 w-full max-w-[52rem]" data-project-card>
-  <a
-    href="{{ .github }}"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="{{ T "viewProjectAria" (dict "Title" $title) }}"
-    class="cursor-pointer"
+  <article
+    class="flex flex-col md:flex-row ks-glass ks-glass-interactive rounded-2xl overflow-hidden relative group-even:md:flex-row-reverse gap-5 p-6 sm:p-7 shadow-lg dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] focus-within:ring-2 focus-within:ring-blue-600 dark:focus-within:ring-sky-400 focus-within:ring-offset-2 dark:focus-within:ring-offset-[#080b12]"
   >
-    <section
-      class="flex flex-col md:flex-row bg-gray-50 border border-black/5 rounded-lg overflow-hidden relative hover:bg-gray-100 transition text-blue-700 dark:text-blue-400 dark:bg-white/10 dark:hover:bg-white/20 shadow-light-mode dark:shadow-dark-mode group-even:md:flex-row-reverse gap-4 pt-7 pb-6"
-    >
-      <div class="flex-1 pb-4 px-4 md:pb-0 md:pt-0 flex flex-col h-full md:max-w-[35%]">
-        <h3 class="text-2xl font-semibold">{{ $title }}</h3>
-        <p class="mt-2 mb-2 leading-relaxed text-gray-900 dark:text-gray-200">{{ .description }}</p>
-        <ul class="flex flex-wrap mt-4 gap-2">
-          {{- range .tags }}
-            <li
-              class="bg-teal-800 dark:bg-teal-900 text-gray-100 dark:text-gray-50 px-3 py-1 text-[0.8rem] uppercase tracking-wider rounded-full"
-            >
-              {{ . }}
-            </li>
-          {{- end }}
-        </ul>
-      </div>
-      <div
-        class="flex-1 md:flex md:items-center pl-6 pr-6 md:justify-center group-even:md:pr-6 group-even:md:pl-0 group-odd:md:pl-6 group-odd:md:pr-0"
+    <div class="flex-1 pb-2 md:pb-0 flex flex-col h-full md:basis-[44%] md:max-w-[44%]">
+      <h3 class="text-2xl font-bold tracking-tight text-blue-700 dark:text-sky-400">
+        <a
+          href="{{ .github }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="after:content-[''] after:absolute after:inset-0 focus-visible:outline-none"
+        >
+          {{ $title }}<span class="sr-only"> ({{ T "viewOnGitHub" }})</span>
+        </a>
+      </h3>
+      <p class="relative z-10 mt-2.5 mb-2 leading-relaxed text-slate-700 dark:text-slate-300">{{ .description }}</p>
+      <ul class="relative z-10 flex flex-wrap mt-4 gap-2">
+        {{- range .tags }}
+          <li
+            class="bg-blue-50 text-blue-800 border border-blue-200 dark:bg-blue-500/15 dark:text-sky-200 dark:border-blue-400/25 px-3 py-1 text-xs font-medium rounded-full"
+          >
+            {{ . }}
+          </li>
+        {{- end }}
+      </ul>
+      <span
+        class="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-sky-400"
+        aria-hidden="true"
       >
-        <div class="w-full h-[18rem] md:h-[20rem] relative group-even:md:translate-x-6 group-odd:md:-translate-x-6">
+        {{ T "viewOnGitHub" }}
+        {{ partial "icons/BsArrowRight.html" (dict "class" "w-4 h-4 transition-transform group-hover:translate-x-1") }}
+      </span>
+    </div>
+    <div class="flex-1 md:basis-[56%] md:flex md:items-center md:justify-center">
+      <div class="w-full bg-slate-200/70 dark:bg-slate-900/70 p-2 rounded-xl border border-slate-900/10 dark:border-slate-700/50">
+        <div class="w-full h-[16.5rem] md:h-[18.5rem] relative overflow-hidden rounded-lg">
           {{- with resources.Get (printf "images/%s" .image) }}
             {{- $srcset := slice }}
             {{- $fallback := . }}
@@ -39,10 +47,12 @@
             {{- end }}
             {{- $default := .Resize (printf "%dx webp q88" (cond (gt .Width 828) 828 .Width)) }}
             <img
-              class="absolute inset-0 h-full w-full object-cover object-left-top rounded-lg shadow-2xl transition md:group-hover:scale-[1.04] group-hover:-translate-y-[2%] group-hover:rotate-1 group-even:group-hover:translate-x-[2%] group-even:group-hover:rotate-1 group-odd:group-hover:-translate-x-[2%] group-odd:group-hover:-rotate-1"
+              class="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-300 md:group-hover:scale-[1.03]"
               src="{{ $default.RelPermalink }}"
               {{ with $srcset }}srcset="{{ delimit . ", " }}"{{ end }}
               sizes="(max-width: 768px) 100vw, 50vw"
+              width="{{ $default.Width }}"
+              height="{{ $default.Height }}"
               alt="{{ T "projectImageAlt" (dict "Title" $title) }}"
               loading="lazy"
               decoding="async"
@@ -50,6 +60,6 @@
           {{- end }}
         </div>
       </div>
-    </section>
-  </a>
+    </div>
+  </article>
 </div>

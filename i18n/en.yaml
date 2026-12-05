@@ -15,6 +15,7 @@ letsConnect: let's connect!
 letsConnectAria: Link to contact form
 projectsHeading: My Projects
 viewProjectAria: View {{ .Title }} project on Github
+viewOnGitHub: View on GitHub
 projectImageAlt: Screenshot of {{ .Title }}. A project that I coded
 skillsHeading: My Skills
 skillIconAria: Icon depicting {{ .Skill }} skill

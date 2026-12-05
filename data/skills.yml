@@ -1,21 +1,27 @@
-# Skills grid. `icon` must match a partial in layouts/partials/icons/<icon>.html.
-- { skill: HTML, icon: TiHtml5 }
-- { skill: CSS, icon: DiCss3 }
-- { skill: JavaScript, icon: TbBrandJavascript }
-- { skill: React, icon: FaReact }
-- { skill: Next.js, icon: RiNextjsLine }
-- { skill: Hugo, icon: SiHugo }
-- { skill: TypeScript, icon: TbBrandTypescript }
-- { skill: Claude, icon: SiClaude }
-- { skill: OpenAI, icon: SiOpenai }
-- { skill: Gemini, icon: SiGemini }
-- { skill: Node.js, icon: FaNodeJs }
-- { skill: Tailwind, icon: RiTailwindCssLine }
-- { skill: Vue, icon: FaVuejs }
-- { skill: Prisma, icon: SiPrisma }
-- { skill: MongoDB, icon: SiMongodb }
-- { skill: Framer, icon: SiFramer }
-- { skill: AWS, icon: SiAmazonaws }
-- { skill: Azure, icon: SiMicrosoftazure }
-- { skill: Scrum, icon: SiScrumalliance }
-- { skill: Vercel, icon: SiVercel }
+# Skills grid grouped by domain. `icon` must match a partial in layouts/partials/icons/<icon>.html.
+- category: Frontend & Web
+  items:
+    - { skill: HTML, icon: TiHtml5 }
+    - { skill: CSS, icon: DiCss3 }
+    - { skill: JavaScript, icon: TbBrandJavascript }
+    - { skill: TypeScript, icon: TbBrandTypescript }
+    - { skill: React, icon: FaReact }
+    - { skill: Next.js, icon: RiNextjsLine }
+    - { skill: Vue, icon: FaVuejs }
+    - { skill: Tailwind, icon: RiTailwindCssLine }
+    - { skill: Hugo, icon: SiHugo }
+    - { skill: Framer, icon: SiFramer }
+- category: Backend & Data
+  items:
+    - { skill: Node.js, icon: FaNodeJs }
+    - { skill: Prisma, icon: SiPrisma }
+    - { skill: MongoDB, icon: SiMongodb }
+- category: AI, Cloud & Delivery
+  items:
+    - { skill: Claude, icon: SiClaude }
+    - { skill: OpenAI, icon: SiOpenai }
+    - { skill: Gemini, icon: SiGemini }
+    - { skill: AWS, icon: SiAmazonaws }
+    - { skill: Azure, icon: SiMicrosoftazure }
+    - { skill: Vercel, icon: SiVercel }
+    - { skill: Scrum, icon: SiScrumalliance }

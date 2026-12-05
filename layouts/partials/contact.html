@@ -6,11 +6,11 @@
   class="rg-reveal-fade flex flex-col items-center scroll-mt-28 mb-20 sm:mb-28 text-center w-full"
 >
   {{ partial "section-heading.html" (T "contactHeading") }}
-  <p class="text-gray-700 dark:text-white/80">{{ T "contactIntro" }}</p>
+  <p class="text-slate-700 dark:text-slate-300">{{ T "contactIntro" }}</p>
 
   <form
     id="contact-form"
-    class="mt-6 flex flex-col gap-5 dark:text-black w-[min(100%,46rem)]"
+    class="mt-6 ks-glass rounded-2xl p-6 sm:p-8 flex flex-col gap-5 dark:text-black w-full max-w-[52rem] shadow-lg dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]"
     action="{{ site.Params.contactEndpoint }}"
     method="post"
     novalidate
@@ -20,12 +20,12 @@
     data-msg-error="{{ T "genericError" }}"
   >
     <div class="flex flex-col gap-1.5 text-left">
-      <label for="senderEmail" class="text-sm font-medium text-gray-800 dark:text-gray-200">
+      <label for="senderEmail" class="text-sm font-medium text-slate-800 dark:text-slate-200">
         {{ T "emailLabel" }} <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
       </label>
       <input
         id="senderEmail"
-        class="h-14 px-4 rounded-lg borderBlack bg-white dark:bg-slate-800 dark:text-gray-100 dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all shadow-light-mode dark:shadow-dark-mode"
+        class="h-14 px-4 rounded-lg border border-slate-300 bg-white/90 text-slate-900 dark:border-slate-700/80 dark:bg-slate-900/75 dark:text-slate-100 dark:focus:bg-slate-900 transition-all shadow-sm"
         name="senderEmail"
         type="email"
         autocomplete="email"
@@ -43,12 +43,12 @@
     </div>
 
     <div class="flex flex-col gap-1.5 text-left">
-      <label for="message" class="text-sm font-medium text-gray-800 dark:text-gray-200">
+      <label for="message" class="text-sm font-medium text-slate-800 dark:text-slate-200">
         {{ T "messageLabel" }} <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
       </label>
       <textarea
         id="message"
-        class="h-60 rounded-lg borderBlack bg-white p-4 dark:bg-slate-800 dark:text-gray-100 dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all shadow-light-mode dark:shadow-dark-mode"
+        class="h-60 rounded-lg border border-slate-300 bg-white/90 p-4 text-slate-900 dark:border-slate-700/80 dark:bg-slate-900/75 dark:text-slate-100 dark:focus:bg-slate-900 transition-all shadow-sm"
         name="message"
         placeholder="{{ T "messagePlaceholder" }}"
         required

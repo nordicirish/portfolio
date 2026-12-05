@@ -49,10 +49,12 @@ export function initScrollSpy(): void {
       if (linkSection === name) {
         link.classList.remove(...inactiveTokens);
         link.classList.add(...activeTokens);
+        link.setAttribute("aria-current", "true");
         if (mobilePill) mobilePill.hidden = false;
       } else {
         link.classList.remove(...activeTokens);
         link.classList.add(...inactiveTokens);
+        link.removeAttribute("aria-current");
         if (mobilePill) mobilePill.hidden = true;
       }
     });
@@ -105,6 +107,7 @@ export function initMobileDrawer(): void {
   const toggleBtn = document.getElementById("menu-toggle");
   const drawer = document.getElementById("mobile-drawer");
   const overlay = document.getElementById("mobile-drawer-overlay");
+  const mainEl = document.getElementById("main");
   const iconOpen = document.querySelector<HTMLElement>('[data-menu-icon="open"]');
   const iconClose = document.querySelector<HTMLElement>('[data-menu-icon="close"]');
   const label = document.querySelector<HTMLElement>("[data-menu-label]");
@@ -125,6 +128,7 @@ export function initMobileDrawer(): void {
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     drw.hidden = !open;
     ovl.hidden = !open;
+    mainEl?.toggleAttribute("inert", open);
 
     if (iconOpen) iconOpen.hidden = open;
     if (iconClose) iconClose.hidden = !open;
