@@ -37,24 +37,16 @@
       style="--rg-delay: 0.3s"
     >
       <a
-        href="#Projects"
-        data-section-link-trigger="Projects"
-        aria-label="{{ T "viewProjectsAria" }}"
+        href="#Contact"
+        data-section-link-trigger="Contact"
+        aria-label="{{ T "contactMeAria" }}"
         class="group inline-flex items-center justify-center gap-2 gradientLink rounded-lg text-white h-12 px-6 text-base font-semibold shadow-lg dark:shadow-md transition-[background-color,transform] duration-200 ease-out hover:-translate-y-0.5 focus-visible:scale-[1.02]"
       >
-        <span>{{ T "viewProjectsHere" }}</span>
+        <span>{{ T "contactMeHere" }}</span>
         {{ partial "icons/BsArrowRight.html" (dict "class" "w-4 h-4 opacity-90 transition-transform duration-200 ease-out group-hover:translate-x-1") }}
       </a>
 
       <div class="flex items-center gap-5 text-sm font-medium">
-        <a
-          href="#Contact"
-          data-section-link-trigger="Contact"
-          aria-label="{{ T "contactMeAria" }}"
-          class="text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-sky-300 underline underline-offset-4 transition-colors duration-200"
-        >
-          {{ T "contactShort" }}
-        </a>
         <a
           href="{{ $site.social.github }}"
           target="_blank"
