@@ -1,26 +1,26 @@
-{{- /* Port of components/experience.tsx + experience-timeline.tsx.
-       Markup mirrors react-vertical-timeline-component (2-columns layout, animate on). */ -}}
+{{- /* Experience & education native vertical timeline. */ -}}
 <section
   id="Experience"
   data-spy-section
-  data-desktop-threshold="0.5"
+  data-desktop-threshold="0.4"
   data-reveal
-  class="rg-reveal-up scroll-mt-28 mb-28 sm:mb-32 w-full"
+  class="rg-reveal-up scroll-mt-28 mb-24 sm:mb-28 w-full max-w-[54rem] mx-auto"
 >
   {{ partial "section-heading.html" (T "experienceHeading") }}
-  <div class="vertical-timeline vertical-timeline--animate rg-timeline w-full max-w-[52rem] mx-auto">
+  <div class="rg-timeline">
     {{- range hugo.Data.experiences }}
-      <div class="vertical-timeline-element">
-        <span class="vertical-timeline-element-icon bounce-in">
-          {{ partial (printf "icons/%s.html" .icon) (dict) }}
+      <div class="rg-tl-item">
+        <span class="rg-tl-node" aria-hidden="true">
+          {{ partial (printf "icons/%s.html" .icon) (dict "class" "w-5 h-5") }}
         </span>
-        <div class="vertical-timeline-element-content bounce-in">
-          <div class="vertical-timeline-element-content-arrow"></div>
-          <h3 class="font-bold capitalize text-lg text-blue-700 dark:text-sky-400">{{ .title }}</h3>
-          <p class="font-medium !mt-0.5 text-slate-600 dark:text-slate-400">{{ .location }}</p>
-          <span class="inline-block mt-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-700/10 dark:bg-sky-400/15 text-blue-800 dark:text-sky-300">{{ .date }}</span>
-          <p class="!mt-2.5 !font-normal text-base leading-relaxed text-slate-800 dark:text-slate-200">{{ .description }}</p>
+        <div class="rg-tl-date-col mb-2 md:mb-0">
+          <p class="rg-meta font-semibold text-blue-700 dark:text-sky-400">{{ .date }}</p>
+          <p class="rg-meta">{{ .location }}</p>
         </div>
+        <article class="rg-tl-card ks-glass rounded-2xl p-6">
+          <h3 class="rg-h3 text-slate-900 dark:text-slate-100">{{ .title }}</h3>
+          <p class="rg-body mt-2.5">{{ .description }}</p>
+        </article>
       </div>
     {{- end }}
   </div>

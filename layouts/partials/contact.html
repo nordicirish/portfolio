@@ -1,16 +1,16 @@
-{{- /* Port of components/contact.tsx + submit-button.tsx. Submission handled by assets/js/contact.ts. */ -}}
+{{- /* Accessible contact form. Submission handled by assets/js/contact.ts. */ -}}
 <section
   id="Contact"
   data-spy-section
   data-reveal
-  class="rg-reveal-fade flex flex-col items-center scroll-mt-28 mb-20 sm:mb-28 text-center w-full"
+  class="rg-reveal-fade scroll-mt-28 mb-20 sm:mb-24 w-full max-w-[54rem] mx-auto"
 >
   {{ partial "section-heading.html" (T "contactHeading") }}
-  <p class="text-slate-700 dark:text-slate-300">{{ T "contactIntro" }}</p>
+  <p class="rg-body text-center sm:text-left">{{ T "contactIntro" }}</p>
 
   <form
     id="contact-form"
-    class="mt-6 ks-glass rounded-2xl p-6 sm:p-8 flex flex-col gap-5 dark:text-black w-full max-w-[52rem] shadow-lg dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]"
+    class="mt-6 ks-glass rounded-2xl p-6 sm:p-8 flex flex-col gap-5 dark:text-black w-full shadow-lg dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]"
     action="{{ site.Params.contactEndpoint }}"
     method="post"
     novalidate
@@ -25,7 +25,7 @@
       </label>
       <input
         id="senderEmail"
-        class="h-14 px-4 rounded-lg border border-slate-300 bg-white/90 text-slate-900 dark:border-slate-700/80 dark:bg-slate-900/75 dark:text-slate-100 dark:focus:bg-slate-900 transition-all shadow-sm"
+        class="h-14 px-4 rounded-lg border border-slate-300 bg-white/90 text-slate-900 dark:border-slate-700/80 dark:bg-slate-900/75 dark:text-slate-100 dark:focus:bg-slate-900 transition-[border-color,background-color,box-shadow] duration-200 ease-out shadow-sm"
         name="senderEmail"
         type="email"
         autocomplete="email"
@@ -48,7 +48,7 @@
       </label>
       <textarea
         id="message"
-        class="h-60 rounded-lg border border-slate-300 bg-white/90 p-4 text-slate-900 dark:border-slate-700/80 dark:bg-slate-900/75 dark:text-slate-100 dark:focus:bg-slate-900 transition-all shadow-sm"
+        class="h-60 rounded-lg border border-slate-300 bg-white/90 p-4 text-slate-900 dark:border-slate-700/80 dark:bg-slate-900/75 dark:text-slate-100 dark:focus:bg-slate-900 transition-[border-color,background-color,box-shadow] duration-200 ease-out shadow-sm"
         name="message"
         placeholder="{{ T "messagePlaceholder" }}"
         required
@@ -70,10 +70,10 @@
         id="contact-submit"
         aria-label="{{ T "submitAria" }}"
         type="submit"
-        class="group flex items-center justify-center h-[3rem] px-6 w-auto min-w-[10rem] gradientLink outline-none text-white rounded-lg transition-all duration-300 ease-out focus-visible:scale-[1.03] hover:scale-[1.03] active:scale-105 disabled:scale-100 disabled:opacity-65 shadow-lg dark:shadow-md"
+        class="group flex items-center justify-center h-[3rem] px-6 w-auto min-w-[10rem] gradientLink outline-none text-white rounded-lg transition-[background-color,transform,opacity] duration-200 ease-out focus-visible:scale-[1.03] hover:scale-[1.03] active:scale-105 disabled:scale-100 disabled:opacity-65 shadow-lg dark:shadow-md"
       >
         <span class="contents" data-submit-idle>
-          {{ T "submit" }}&nbsp;{{ partial "icons/FaPaperPlane.html" (dict "class" "text-xs ml-1 opacity-70 transition group-hover:translate-x-1 group-hover:-translate-y-1") }}
+          {{ T "submit" }}&nbsp;{{ partial "icons/FaPaperPlane.html" (dict "class" "text-xs ml-1 opacity-70 transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:-translate-y-1") }}
         </span>
         <span class="h-5 w-5 animate-spin rounded-full border-b-2 border-white" data-submit-pending hidden></span>
         <span class="sr-only" data-submit-pending-label hidden>{{ T "sending" }}</span>

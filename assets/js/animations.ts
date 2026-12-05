@@ -1,14 +1,16 @@
 export function initAnimations(): void {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   // 1. Hexagon Skills Staggered Flip
   const skillsContainer = document.querySelector("#Skills");
   const skillHexes = Array.from(document.querySelectorAll<HTMLElement>(".skill-hex"));
 
-  if ("IntersectionObserver" in window && skillsContainer && skillHexes.length > 0) {
+  if (!prefersReducedMotion && "IntersectionObserver" in window && skillsContainer && skillHexes.length > 0) {
     const isMobile = window.innerWidth <= 768;
-    const staggerIncrement = isMobile ? 0.05 : 0.1;
+    const staggerIncrement = isMobile ? 0.035 : 0.05;
 
     skillHexes.forEach((hex, i) => {
-      hex.style.setProperty("--rg-delay", `${(i * staggerIncrement).toFixed(2)}s`);
+      hex.style.setProperty("--rg-delay", `${(i * staggerIncrement).toFixed(3)}s`);
     });
 
     const skillsObserver = new IntersectionObserver(
@@ -32,7 +34,7 @@ export function initAnimations(): void {
 
   // 2. Section Reveals (Experience, Contact)
   const revealElements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-  if ("IntersectionObserver" in window && revealElements.length > 0) {
+  if (!prefersReducedMotion && "IntersectionObserver" in window && revealElements.length > 0) {
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -50,9 +52,9 @@ export function initAnimations(): void {
     revealElements.forEach((el) => el.classList.add("is-inview"));
   }
 
-  // 3. Project Cards Scroll Progression (matching Framer Motion [0 1] -> [1.33 1] scale: 0.8->1, opacity: 0.6->1)
+  // 3. Project Cards Scroll Progression (calibrated range: scale 0.96->1.0, opacity 0.85->1.0)
   const projectCards = Array.from(document.querySelectorAll<HTMLElement>("[data-project-card]"));
-  if (projectCards.length > 0 && window.matchMedia("(min-width: 768px)").matches) {
+  if (!prefersReducedMotion && projectCards.length > 0 && window.matchMedia("(min-width: 768px)").matches) {
     let ticking = false;
 
     function updateProjectCards(): void {
@@ -69,8 +71,8 @@ export function initAnimations(): void {
         let progress = (windowHeight - rect.top) / (start - end);
         progress = Math.max(0, Math.min(1, progress));
 
-        const scale = 0.8 + 0.2 * progress;
-        const opacity = 0.6 + 0.4 * progress;
+        const scale = 0.96 + 0.04 * progress;
+        const opacity = 0.85 + 0.15 * progress;
 
         card.style.transform = `scale(${scale.toFixed(3)})`;
         card.style.opacity = opacity.toFixed(3);

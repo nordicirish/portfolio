@@ -1,26 +1,31 @@
 # Portfolio projects. `image` is relative to static/images/ (also mounted into assets/images for resizing).
 - title: Gemini AI Council
-  description: A human-supervised investing dashboard with a Gemini-powered AI Council. Deterministic Python analytics, live risk alerts and Colab GPU workers (FinBERT SEC filing scans) brief the Council, and every investment decision stays with the owner.
+  tier: featured
+  description: A human-supervised investing dashboard powered by a multi-agent Gemini Council. Deterministic Python analytics, live risk alerts, and FinBERT SEC filing scans on Colab GPUs brief the owner, who keeps final control over every decision.
   tags: [Gemini API, Agentic AI, Python, FastAPI, Google Colab, JavaScript]
   image: gem_ai_council.png
   github: https://github.com/nordicirish/gemini_cli_subagent_system
-- title: ImageGenie
-  description: Image Genie is a full-stack app for AI text-to-image generation using React, Next.js, TypeScript, and OpenAI's DALL-E API. Users can download generated images.
-  tags: [OpenAI, React, Next.js, TypeScript, Tailwind]
-  image: imageGenieImg.jpeg
-  github: https://github.com/nordicirish/dall-e-image-generator-app
 - title: Stock Dashboard
-  description: Stock Dashboard is a full-stack app that allows users to search, store and view stock data using React, Next.js, TypeScript, PostgreSQL, Zod, and OpenAI's API.
+  tier: primary
+  description: Full-stack equity search and watchlist app pairing Zod-validated data pipelines with OpenAI-generated ticker briefs and PostgreSQL persistence.
   tags: [OpenAI, React, Next.js, TypeScript, PostgreSQL, Zod]
   image: stockDashboardImg.png
   github: https://github.com/nordicirish/stock-dashboard
+- title: ImageGenie
+  tier: primary
+  description: Full-stack text-to-image studio integrating OpenAI's DALL-E API with responsive prompt controls and instant client-side asset downloads.
+  tags: [OpenAI, React, Next.js, TypeScript, Tailwind]
+  image: imageGenieImg.jpeg
+  github: https://github.com/nordicirish/dall-e-image-generator-app
 - title: Invoice Dashboard
-  description: This app is based on the Next.js App Router Course. I've added Blob storage and message handling using the useContext hook.
+  tier: archive
+  description: Next.js App Router build extended with Blob storage and React context message handling.
   tags: [React, Next.js, TypeScript, PostgreSQL, Tailwind]
   image: invoiceDashboardImg.png
   github: https://github.com/nordicirish/nextjs-dashboard
 - title: Learn Languages App
-  description: A vocabulary learning app. This was my first ever full-stack project. I developed it as my Tampere University course project in 2022.
-  tags: [React, Node.js, Express, MariaDB, Bootstrap]
+  tier: archive
+  description: First full-stack vocabulary platform built for my 2022 Tampere University course project.
+  tags: [React, Node.js, Express, MariaDB]
   image: learnLangImg.png
   github: https://github.com/nordicirish/learn-languages-app

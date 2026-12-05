@@ -1,11 +1,11 @@
-{{- /* Port of components/footer.tsx */ -}}
+{{- /* Site footer */ -}}
 {{- $site := hugo.Data.site -}}
-<footer class="flex w-full max-w-[52rem] mx-auto flex-col items-center mb-10 pt-8 px-4 text-center text-slate-600 dark:text-slate-400 border-t border-slate-200/80 dark:border-slate-800/80">
-  <small class="mb-2 text-xs block">
+<footer class="flex w-full max-w-[54rem] mx-auto flex-col items-center mb-10 pt-8 px-4 text-center border-t border-slate-200/80 dark:border-slate-800/80">
+  <small class="rg-meta mb-1.5 block">
     {{ T "copyright" }} &copy; {{ $site.copyrightYear }} {{ $site.copyrightName }}. {{ T "allRightsReserved" }}
   </small>
-  <p class="text-xs">
+  <p class="rg-meta">
     <span class="font-semibold">{{ T "thisWebsite" }} </span> {{ $site.footer.builtWith | safeHTML }}
   </p>
-  <p class="text-xs">{{ $site.footer.hostedOn }}</p>
+  <p class="rg-meta">{{ $site.footer.hostedOn }}</p>
 </footer>

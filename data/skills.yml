@@ -1,27 +1,27 @@
 # Skills grid grouped by domain. `icon` must match a partial in layouts/partials/icons/<icon>.html.
-- category: Frontend & Web
+- category: AI, Agentic Orchestration & Cloud
   items:
-    - { skill: HTML, icon: TiHtml5 }
-    - { skill: CSS, icon: DiCss3 }
-    - { skill: JavaScript, icon: TbBrandJavascript }
+    - { skill: Claude, icon: SiClaude }
+    - { skill: Gemini, icon: SiGemini }
+    - { skill: OpenAI, icon: SiOpenai }
+    - { skill: AWS, icon: SiAmazonaws }
+    - { skill: Azure, icon: SiMicrosoftazure }
+    - { skill: Vercel, icon: SiVercel }
+    - { skill: Scrum, icon: SiScrumalliance }
+- category: Frontend & UI Craft
+  items:
     - { skill: TypeScript, icon: TbBrandTypescript }
     - { skill: React, icon: FaReact }
     - { skill: Next.js, icon: RiNextjsLine }
     - { skill: Vue, icon: FaVuejs }
     - { skill: Tailwind, icon: RiTailwindCssLine }
     - { skill: Hugo, icon: SiHugo }
-    - { skill: Framer, icon: SiFramer }
 - category: Backend & Data
   items:
+    - { skill: Python, icon: SiPython }
+    - { skill: FastAPI, icon: SiFastapi }
     - { skill: Node.js, icon: FaNodeJs }
+    - { skill: PostgreSQL, icon: SiPostgresql }
     - { skill: Prisma, icon: SiPrisma }
+    - { skill: Express, icon: SiExpress }
     - { skill: MongoDB, icon: SiMongodb }
-- category: AI, Cloud & Delivery
-  items:
-    - { skill: Claude, icon: SiClaude }
-    - { skill: OpenAI, icon: SiOpenai }
-    - { skill: Gemini, icon: SiGemini }
-    - { skill: AWS, icon: SiAmazonaws }
-    - { skill: Azure, icon: SiMicrosoftazure }
-    - { skill: Vercel, icon: SiVercel }
-    - { skill: Scrum, icon: SiScrumalliance }

@@ -3,10 +3,8 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Ported 1:1 from app/globals.css
+   Nordic Systems Editorial tokens (Light & Dark parity)
    ========================================================================== */
-
-/* for the vertical timeline */
 html {
   color-scheme: light;
   --ks-bg: #f4f7fb;
@@ -16,6 +14,7 @@ html {
   --ks-border: rgba(15, 23, 42, 0.14);
   --ks-border-strong: rgba(29, 78, 216, 0.38);
   --ks-ink: #0f172a;
+  --ks-prose: #334155;
   --ks-muted: #475569;
   --ks-accent: #1d4ed8;
   --ks-teal: #0f766e;
@@ -32,6 +31,7 @@ html.dark {
   --ks-border: rgba(148, 163, 184, 0.22);
   --ks-border-strong: rgba(56, 189, 248, 0.45);
   --ks-ink: #f8fafc;
+  --ks-prose: #cbd5e1;
   --ks-muted: #94a3b8;
   --ks-accent: #3b82f6;
   --ks-teal: #14b8a6;
@@ -39,6 +39,7 @@ html.dark {
   --ks-line-color: linear-gradient(180deg, rgba(59, 130, 246, 0.75), rgba(20, 184, 166, 0.75));
   --line-color: var(--ks-line-color);
 }
+
 .borderBlack {
   @apply border border-black/10;
 }
@@ -54,10 +55,10 @@ html.dark {
 }
 
 .gradientActiveMenuItem {
-  @apply bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500;
+  @apply bg-blue-700 hover:bg-blue-800 dark:bg-blue-700 dark:hover:bg-blue-600;
 }
 .gradientLink {
-  @apply bg-blue-700 hover:bg-blue-800 active:bg-blue-900 dark:bg-blue-600 dark:hover:bg-blue-500 dark:active:bg-blue-700;
+  @apply bg-blue-700 hover:bg-blue-800 active:bg-blue-900 dark:bg-blue-700 dark:hover:bg-blue-600 dark:active:bg-blue-800 dark:border dark:border-sky-400/25;
 }
 
 .lightGradientLink {
@@ -77,11 +78,105 @@ html.dark {
   backdrop-filter: blur(12px);
 }
 .ks-glass-interactive {
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ks-glass-interactive:hover {
   background: var(--ks-surface-hover);
   border-color: var(--ks-border-strong);
+}
+
+/* ==========================================================================
+   Locked 3-size body typography scale + Hero H1
+   ========================================================================== */
+.rg-h1 {
+  font-size: clamp(2.35rem, 5vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.rg-h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--ks-ink);
+}
+.rg-h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+.rg-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 65ch;
+  color: var(--ks-prose);
+}
+.rg-meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ks-muted);
+}
+
+/* ==========================================================================
+   Project card stretched-link pattern (Modern Web Guidance)
+   ========================================================================== */
+.project-card {
+  position: relative;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.project-card a.card-link:focus-visible {
+  outline: none !important;
+}
+.project-card:has(a.card-link:focus-visible) {
+  outline: 2px solid var(--ks-focus);
+  outline-offset: 3px;
+}
+.project-card:has(a.card-link:hover) {
+  background: var(--ks-surface-hover);
+  border-color: var(--ks-border-strong);
+}
+.project-card:has(a.card-link:hover) .card-arrow {
+  transform: translateX(4px);
+}
+.project-card:has(a.card-link:hover) .card-media-img {
+  transform: scale(1.025);
+}
+.card-arrow,
+.card-media-img {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Studio-lit squircle portrait frame */
+.rg-portrait-frame {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #dbeafe 70%, #bfdbfe 100%);
+  border: 1px solid var(--ks-border-strong);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+html.dark .rg-portrait-frame {
+  background: radial-gradient(circle at 50% 35%, #2b4570 0%, #16243d 62%, #0c1424 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(56, 189, 248, 0.14);
+}
+.rg-portrait-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -14px 20px rgba(15, 23, 42, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+html.dark .rg-portrait-vignette {
+  box-shadow: inset 0 -22px 26px rgba(8, 11, 18, 0.52), inset 0 0 0 1px rgba(148, 163, 184, 0.2);
 }
 
 .hexagon {
@@ -91,7 +186,7 @@ html.dark {
 }
 
 /* ==========================================================================
-   Text highlight spans used in data/site.yml (replace inline JSX classNames)
+   Text highlight spans used in data/site.yml
    ========================================================================== */
 @layer components {
   .hl-blue {
@@ -108,14 +203,14 @@ html.dark {
   }
 }
 
-/* Font stack from next/font (Montserrat + metric-matched Arial fallback) */
+/* Self-hosted Montserrat + metric-matched Arial fallback */
 body {
   font-family: Montserrat, "Montserrat Fallback";
   font-style: normal;
 }
 
 /* ==========================================================================
-   Accessibility: visible keyboard focus (WCAG 2.4.7). Mouse users see no change.
+   Accessibility: visible keyboard focus (WCAG 2.4.7)
    ========================================================================== */
 a:focus-visible,
 button:focus-visible,
@@ -137,51 +232,100 @@ textarea:focus-visible,
 }
 
 /* ==========================================================================
-   react-vertical-timeline-component v3.6 style.min.css (vendored verbatim)
+   Native smoked-glass vertical timeline
    ========================================================================== */
-.vertical-timeline *{box-sizing:border-box}.vertical-timeline{width:95%;max-width:1170px;margin:0 auto;position:relative;padding:2em 0}.vertical-timeline::after{content:'';display:table;clear:both}.vertical-timeline::before{content:'';position:absolute;top:0;left:18px;height:100%;width:4px;background:var(--line-color)}@media only screen and (min-width:1170px){.vertical-timeline.vertical-timeline--two-columns{width:90%}.vertical-timeline.vertical-timeline--two-columns:before{left:50%;margin-left:-2px}}.vertical-timeline-element{position:relative;margin:2em 0}.vertical-timeline-element>div{min-height:1px}.vertical-timeline-element:after{content:"";display:table;clear:both}.vertical-timeline-element:first-child{margin-top:0}.vertical-timeline-element:last-child{margin-bottom:0}@media only screen and (min-width:1170px){.vertical-timeline-element{margin:4em 0}.vertical-timeline-element:first-child{margin-top:0}.vertical-timeline-element:last-child{margin-bottom:0}}.vertical-timeline-element-icon{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 4px #fff,inset 0 2px 0 rgba(0,0,0,.08),0 3px 0 4px rgba(0,0,0,.05)}.vertical-timeline-element-icon svg{display:block;width:24px;height:24px;position:relative;left:50%;top:50%;margin-left:-12px;margin-top:-12px}@media only screen and (min-width:1170px){.vertical-timeline--two-columns .vertical-timeline-element-icon{width:60px;height:60px;left:50%;margin-left:-30px}}.vertical-timeline-element-icon{-webkit-transform:translateZ(0);-webkit-backface-visibility:hidden}.vertical-timeline--animate .vertical-timeline-element-icon.is-hidden{visibility:hidden}.vertical-timeline--animate .vertical-timeline-element-icon.bounce-in{visibility:visible;animation:cd-bounce-1 .6s}@keyframes cd-bounce-1{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.2)}100%{transform:scale(1)}}.vertical-timeline-element-content{position:relative;margin-left:60px;background:#fff;border-radius:.25em;padding:1em;box-shadow:0 3px 0 #ddd}.vertical-timeline-element-content:after{content:"";display:table;clear:both}.vertical-timeline-element-content h2{color:#303e49}.vertical-timeline-element-content .vertical-timeline-element-date,.vertical-timeline-element-content p{font-size:13px;font-size:.8125rem;font-weight:500}.vertical-timeline-element-content .vertical-timeline-element-date{display:inline-block}.vertical-timeline-element-content p{margin:1em 0 0;line-height:1.6}.vertical-timeline-element-title{margin:0}.vertical-timeline-element-subtitle{margin:0}.vertical-timeline-element-content .vertical-timeline-element-date{float:left;padding:.8em 0;opacity:.7}.vertical-timeline-element-content-arrow{content:'';position:absolute;top:16px;right:100%;height:0;width:0;border:7px solid transparent;border-right:7px solid #fff}@media only screen and (min-width:768px){.vertical-timeline-element-content h2{font-size:20px;font-size:1.25rem}.vertical-timeline-element-content p{font-size:16px;font-size:1rem}.vertical-timeline-element-content .vertical-timeline-element-date{font-size:14px;font-size:.875rem}}@media only screen and (min-width:1170px){.vertical-timeline--two-columns .vertical-timeline-element-content{margin-left:0;padding:1.5em;width:44%}.vertical-timeline--two-columns .vertical-timeline-element-content-arrow{top:24px;left:100%;transform:rotate(180deg)}.vertical-timeline--two-columns .vertical-timeline-element-content .vertical-timeline-element-date{position:absolute;width:100%;left:124%;top:6px;font-size:16px;font-size:1rem}.vertical-timeline--two-columns .vertical-timeline-element:nth-child(even):not(.vertical-timeline-element--left) .vertical-timeline-element-content{float:right}.vertical-timeline--two-columns .vertical-timeline-element:nth-child(even):not(.vertical-timeline-element--left) .vertical-timeline-element-content-arrow{top:24px;left:auto;right:100%;transform:rotate(0)}.vertical-timeline--two-columns .vertical-timeline-element:nth-child(even):not(.vertical-timeline-element--left) .vertical-timeline-element-content .vertical-timeline-element-date{left:auto;right:124%;text-align:right}}.vertical-timeline--animate .vertical-timeline-element-content.is-hidden{visibility:hidden}.vertical-timeline--animate .vertical-timeline-element-content.bounce-in{visibility:visible;animation:cd-bounce-2 .6s}@media only screen and (min-width:1170px){.vertical-timeline--two-columns.vertical-timeline--animate .vertical-timeline-element:nth-child(even):not(.vertical-timeline-element--left) .vertical-timeline-element-content.bounce-in{animation:cd-bounce-2-inverse .6s}}@media only screen and (max-width:1169px){.vertical-timeline--animate .vertical-timeline-element-content.bounce-in{visibility:visible;animation:cd-bounce-2-inverse .6s}}@keyframes cd-bounce-2{0%{opacity:0;transform:translateX(-100px)}60%{opacity:1;transform:translateX(20px)}100%{transform:translateX(0)}}@keyframes cd-bounce-2-inverse{0%{opacity:0;transform:translateX(100px)}60%{opacity:1;transform:translateX(-20px)}100%{transform:translateX(0)}}
-
-/* Kinetic Studio smoked-glass timeline cards + glowing vertical spine */
-.vertical-timeline.rg-timeline {
-  width: 100%;
-  max-width: 52rem;
+.rg-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
-.vertical-timeline.rg-timeline::before {
-  background: var(--ks-line-color);
+.rg-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 1.25rem;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--line-color);
 }
-.vertical-timeline.rg-timeline .vertical-timeline-element .vertical-timeline-element-content {
-  max-width: none;
-  background: var(--ks-surface);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-  border: 1px solid var(--ks-border);
-  border-radius: 1rem;
-  backdrop-filter: blur(12px);
-  text-align: left;
-  padding: 1.35rem 1.75rem;
-  font-size: 1rem;
+.rg-tl-item {
+  position: relative;
+  padding-left: 3.5rem;
 }
-html.dark .vertical-timeline.rg-timeline .vertical-timeline-element .vertical-timeline-element-content {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-.vertical-timeline.rg-timeline .vertical-timeline-element .vertical-timeline-element-content-arrow {
-  border-right: 0.6rem solid var(--ks-border);
-}
-.vertical-timeline.rg-timeline .vertical-timeline-element .vertical-timeline-element-icon {
+.rg-tl-node {
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
   background: var(--ks-surface-alt);
   border: 2px solid var(--ks-border-strong);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
-  font-size: 1.5rem;
   color: var(--ks-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+  z-index: 2;
 }
-html.dark .vertical-timeline.rg-timeline .vertical-timeline-element .vertical-timeline-element-icon {
+html.dark .rg-tl-node {
   box-shadow: 0 0 18px rgba(59, 130, 246, 0.22);
+}
+.rg-tl-card {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+html.dark .rg-tl-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+@media (min-width: 768px) {
+  .rg-timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .rg-tl-item {
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: 1fr 3.25rem 1fr;
+    align-items: start;
+    gap: 1.25rem;
+  }
+  .rg-tl-item:nth-child(odd) .rg-tl-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .rg-tl-item:nth-child(odd) .rg-tl-date-col {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: left;
+    padding-top: 0.75rem;
+  }
+  .rg-tl-item:nth-child(even) .rg-tl-card {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .rg-tl-item:nth-child(even) .rg-tl-date-col {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    padding-top: 0.75rem;
+  }
+  .rg-tl-item .rg-tl-node {
+    grid-column: 2;
+    grid-row: 1;
+    position: static;
+    margin: 0 auto;
+  }
 }
 
 /* Luminous skill hexagon tiles & icon colours */
 .skill-hex {
   background: #dbeafe;
   color: #1e3a8a;
-  transition: transform 0.25s ease, background-color 0.25s ease, filter 0.25s ease;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .skill-hex:hover {
   background: #bfdbfe;
@@ -206,11 +350,8 @@ html.dark .skill-icon {
 }
 
 /* ==========================================================================
-   Motion: CSS replacements for the Framer Motion animations.
-   Spring curves are approximated with multi-stop keyframes.
+   Motion: CSS-first entrances & calibrated 3D hexagon flip
    ========================================================================== */
-
-/* Framer default "underdamped spring" for x/y (stiffness 500, damping 25) */
 @keyframes rg-spring-y {
   0% { transform: translateY(var(--rg-from-y, 0)); }
   45% { transform: translateY(calc(var(--rg-from-y, 0) * -0.12)); }
@@ -239,13 +380,12 @@ html.dark .skill-icon {
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes rg-skill-flip {
-  0% { opacity: 0; transform: translateY(20px) rotateY(0deg); }
-  99.9% { opacity: 0.25; transform: translateY(0) rotateY(360deg); }
+  0% { opacity: 0; transform: translateY(16px) rotateY(0deg); }
+  45% { opacity: 0.85; }
   100% { opacity: 1; transform: translateY(0) rotateY(360deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Navbar slide-down on load */
   .rg-nav-enter {
     animation: rg-nav-spring 0.7s linear both, rg-fade-in 0.3s ease-out both;
   }
@@ -254,44 +394,36 @@ html.dark .skill-icon {
     animation: rg-spring-y 0.7s linear both, rg-fade-in 0.3s ease-out both;
   }
 
-  /* Intro: container scales in, children stagger up by 0.2s */
   .rg-intro {
     animation: rg-scale-in 0.5s ease-out both;
   }
   .rg-intro-child {
-    --rg-from-y: 50px;
-    animation: rg-spring-y 0.7s linear var(--rg-delay, 0s) both,
+    --rg-from-y: 40px;
+    animation: rg-spring-y 0.65s linear var(--rg-delay, 0s) both,
       rg-fade-in 0.3s ease-out var(--rg-delay, 0s) both;
   }
 
-  /* About: fades up on load after 0.175s */
-  .rg-about-enter {
-    --rg-from-y: 100px;
-    animation: rg-spring-y 0.7s linear 0.175s both, rg-fade-in 0.3s ease-out 0.175s both;
-  }
-
-  /* Scroll-triggered reveals (only hidden when JS is running) */
   html.js .rg-reveal-up:not(.is-inview) {
     opacity: 0;
-    transform: translateY(100px);
+    transform: translateY(60px);
   }
   .rg-reveal-up.is-inview {
-    --rg-from-y: 100px;
-    animation: rg-tween-up 0.5s ease-in-out 0.3s both;
+    --rg-from-y: 60px;
+    animation: rg-tween-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
   }
   html.js .rg-reveal-fade:not(.is-inview) {
     opacity: 0;
   }
   .rg-reveal-fade.is-inview {
-    animation: rg-fade-in 1s ease-out both;
+    animation: rg-fade-in 0.6s ease-out both;
   }
 
   html.js .skill-hex:not(.is-inview) {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   .skill-hex.is-inview {
-    animation: rg-skill-flip 0.9s ease-in-out var(--rg-delay, 0s) both;
+    animation: rg-skill-flip 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--rg-delay, 0s) both;
   }
 
   @media (max-width: 768px) {
@@ -305,23 +437,13 @@ html.dark .skill-icon {
       transform: none;
     }
     .skill-hex.is-inview {
-      animation: rg-fade-in 0.5s ease-in-out var(--rg-delay, 0s) both;
+      animation: rg-fade-in 0.4s ease-out var(--rg-delay, 0s) both;
     }
   }
-
-  /* Sliding active-section pill */
-  .nav-pill {
-    transition: transform 0.45s cubic-bezier(0.34, 1.25, 0.64, 1),
-      width 0.45s cubic-bezier(0.34, 1.25, 0.64, 1),
-      height 0.45s cubic-bezier(0.34, 1.25, 0.64, 1), opacity 0.2s;
-  }
-}
-.nav-pill.no-transition {
-  transition: none;
 }
 
 /* ==========================================================================
-   Toasts (visual match for react-hot-toast defaults, position top-right)
+   Toasts (position top-right)
    ========================================================================== */
 .toast-region {
   position: fixed;
@@ -428,5 +550,10 @@ html.dark #contact-form [aria-invalid="true"] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

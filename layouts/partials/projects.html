@@ -1,9 +1,35 @@
-{{- /* Port of components/projects.tsx */ -}}
-<section id="Projects" data-spy-section data-desktop-threshold="0.5" class="scroll-mt-28 mb-28 sm:mb-32 w-full">
+{{- /* Selected projects section: flagship + primary cards + compact archive list. */ -}}
+{{- $featuredAndPrimary := where hugo.Data.projects "tier" "ne" "archive" -}}
+{{- $archive := where hugo.Data.projects "tier" "archive" -}}
+<section id="Projects" data-spy-section data-desktop-threshold="0.35" class="scroll-mt-28 mb-24 sm:mb-28 w-full max-w-[54rem] mx-auto">
   {{ partial "section-heading.html" (T "projectsHeading") }}
-  <div class="w-full max-w-[52rem] mx-auto flex flex-col">
-    {{- range hugo.Data.projects }}
-      {{ partial "project-card.html" . }}
+  <div class="w-full flex flex-col">
+    {{- range $idx, $proj := $featuredAndPrimary }}
+      {{ partial "project-card.html" (dict "project" $proj "index" $idx) }}
     {{- end }}
   </div>
+
+  {{- if gt (len $archive) 0 }}
+    <div class="mt-10 pt-6 border-t border-slate-900/10 dark:border-slate-400/20">
+      <h3 class="rg-h3 text-slate-900 dark:text-slate-100 mb-4">{{ T "earlierBuildsHeading" }}</h3>
+      <ul class="divide-y divide-slate-900/10 dark:divide-slate-400/20">
+        {{- range $archive }}
+          <li class="py-4">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-x-6 gap-y-1">
+              <a
+                href="{{ .github }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-base font-semibold text-blue-700 dark:text-sky-400 hover:underline underline-offset-4"
+              >
+                {{ .title }}<span class="sr-only"> ({{ T "viewOnGitHub" }})</span>
+              </a>
+              <span class="rg-meta whitespace-nowrap">{{ delimit .tags " · " }}</span>
+            </div>
+            <p class="rg-meta mt-1">{{ .description }}</p>
+          </li>
+        {{- end }}
+      </ul>
+    </div>
+  {{- end }}
 </section>

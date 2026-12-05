@@ -1,51 +1,49 @@
-{{- /* Port of components/about-components/* */ -}}
+{{- /* About section with always-visible Credly credential cards and concise narrative. */ -}}
 {{- $about := hugo.Data.site.about -}}
-<section id="About" data-spy-section data-desktop-threshold="0.75" class="rg-about-enter mb-28 text-center sm:mb-32 scroll-mt-28 w-full">
+<section id="About" data-spy-section data-desktop-threshold="0.5" class="mb-24 sm:mb-28 scroll-mt-28 w-full max-w-[54rem] mx-auto">
   {{ partial "section-heading.html" (T "aboutHeading") }}
 
-  <ul class="relative z-20 flex flex-wrap justify-center gap-3 md:gap-5 mb-3">
-    {{- range hugo.Data.badges }}
-      {{- $alt := .alt }}
-      {{- $src := .src }}
-      {{- $href := .href }}
-      {{- $label := .label }}
-      <li>
+  <ul class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8">
+    {{- $total := len hugo.Data.badges -}}
+    {{- range $idx, $badge := hugo.Data.badges -}}
+      {{- $alt := $badge.alt -}}
+      {{- $src := $badge.src -}}
+      {{- $href := $badge.href -}}
+      {{- $label := $badge.label -}}
+      {{- $isLastOdd := and (eq (add $idx 1) $total) (eq (mod $total 2) 1) -}}
+      <li{{ if $isLastOdd }} class="col-span-2 sm:col-span-1"{{ end }}>
         <a
           href="{{ $href }}"
           target="_blank"
           rel="noopener noreferrer"
-          class="relative group ks-glass ks-glass-interactive inline-flex p-3.5 rounded-full hover:scale-105 focus-visible:scale-105 hover:z-30 focus-visible:z-30 active:scale-100 transition shadow-md"
+          class="ks-glass ks-glass-interactive rounded-xl p-3.5 h-full flex flex-col items-center text-center gap-2.5 shadow-md"
         >
           {{- $file := strings.TrimPrefix "/badges/" $src }}
           {{- with resources.Get (printf "badges/%s" $file) }}
-            {{- $w1 := .Resize "152x webp q85" }}
-            {{- $w2 := .Resize "304x webp q85" }}
-            <img src="{{ $w1.RelPermalink }}" srcset="{{ $w1.RelPermalink }} 1x, {{ $w2.RelPermalink }} 2x" alt="{{ $alt }}" class="w-16 h-16 sm:w-[4.75rem] sm:h-[4.75rem] object-contain" width="76" height="76" loading="lazy" decoding="async" />
+            {{- $w1 := .Resize "75x webp q85" }}
+            {{- $w2 := .Resize "150x webp q85" }}
+            <img src="{{ $w1.RelPermalink }}" srcset="{{ $w1.RelPermalink }} 1x, {{ $w2.RelPermalink }} 2x" alt="{{ $alt }}" class="w-[4.5rem] h-[4.5rem] object-contain" width="75" height="75" loading="lazy" decoding="async" />
           {{- else }}
-            <img src="{{ $src }}" alt="{{ $alt }}" class="w-16 h-16 sm:w-[4.75rem] sm:h-[4.75rem] object-contain" width="76" height="76" loading="lazy" decoding="async" />
+            <img src="{{ $src }}" alt="{{ $alt }}" class="w-[4.5rem] h-[4.5rem] object-contain" width="75" height="75" loading="lazy" decoding="async" />
           {{- end }}
           {{- with $label }}
-            <span
-              aria-hidden="true"
-              class="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-md bg-slate-900 text-slate-50 dark:bg-slate-100 dark:text-slate-900 px-2.5 py-1 text-xs font-medium shadow-md opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
-            >
-              {{ . }}
-            </span>
+            <span class="rg-meta font-medium text-slate-800 dark:text-slate-200">{{ . }}</span>
           {{- end }}
         </a>
       </li>
     {{- end }}
   </ul>
 
-  <div class="relative z-10 ks-glass rounded-2xl w-full max-w-[52rem] mx-auto p-6 sm:p-8 flex flex-col text-left leading-7 space-y-4 text-slate-700 dark:text-slate-300 mt-10 mb-0 shadow-lg dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
+  <div class="ks-glass rounded-2xl w-full p-6 sm:p-8 flex flex-col text-left space-y-4 shadow-lg dark:shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
     {{- range $about.paragraphs }}
-      <p>{{ . | safeHTML }}</p>
+      <p class="rg-body">{{ . | safeHTML }}</p>
     {{- end }}
-    <p>
+    <p class="rg-body">
       {{ $about.closing | safeHTML }}
       <a
         href="#Contact"
-        class="text-blue-700 hover:text-blue-600 dark:text-sky-400 dark:hover:text-sky-300 font-semibold underline"
+        data-section-link-trigger="Contact"
+        class="text-blue-700 hover:text-blue-600 dark:text-sky-400 dark:hover:text-sky-300 font-semibold underline underline-offset-4"
         aria-label="{{ T "letsConnectAria" }}"
       >
         {{ T "letsConnect" }}</a

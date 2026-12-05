@@ -1,11 +1,11 @@
-{{- /* Port of components/header.tsx + navbar-components/navbar.tsx */ -}}
+{{- /* Floating glassmorphic navbar & mobile drawer. Active pill toggling handled by assets/js/scroll-spy.ts. */ -}}
 {{- $links := hugo.Data.navigation -}}
 {{- $activeCls := "text-white hover:text-white dark:text-white" -}}
 {{- $inactiveCls := "text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white" -}}
 <header class="z-[999] relative">
   <nav
     aria-label="{{ T "mainNavigation" }}"
-    class="rg-nav-enter ks-glass fixed top-0 left-1/2 -translate-x-1/2 w-full h-[4rem] rounded-none md:top-6 md:w-[min(92vw,48rem)] md:rounded-full shadow-lg dark:shadow-[0_10px_32px_rgba(0,0,0,0.45)] flex items-center justify-between px-4 md:px-0 md:justify-center"
+    class="rg-nav-enter ks-glass fixed top-0 left-1/2 -translate-x-1/2 w-full h-[4rem] rounded-none md:top-6 md:w-[min(92vw,48rem)] md:rounded-full shadow-lg dark:shadow-[0_10px_32px_rgba(0,0,0,0.45)] flex items-center justify-between px-4 md:px-5"
   >
     <div class="flex items-center justify-between w-full md:w-auto">
       <div class="flex items-center">
@@ -16,37 +16,38 @@
           aria-controls="mobile-drawer"
           data-label-open="{{ T "openMenu" }}"
           data-label-close="{{ T "closeMenu" }}"
-          class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 h-9 w-9 md:hidden text-gray-800 hover:text-gray-950 dark:text-gray-200 dark:hover:text-white mr-6"
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-[color,background-color] duration-200 ease-out disabled:pointer-events-none disabled:opacity-50 h-9 w-9 md:hidden text-gray-800 hover:text-gray-950 dark:text-gray-200 dark:hover:text-white mr-4"
         >
           <span data-menu-icon="open">{{ partial "icons/LucideMenu.html" (dict "class" "h-6 w-6") }}</span>
           <span data-menu-icon="close" hidden>{{ partial "icons/LucideX.html" (dict "class" "h-6 w-6") }}</span>
           <span class="sr-only" data-menu-label>{{ T "openMenu" }}</span>
         </button>
 
-        {{- /* Was an <h1> in Next.js; demoted so the page has a single h1 (identical styling). */}}
-        <p
-          class="text-2xl font-bold tracking-tight text-blue-700 dark:text-sky-400 md:ml-6 md:mr-2"
+        <a
+          href="#Home"
+          data-section-link-trigger="Home"
+          class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap"
         >
-          {{ hugo.Data.site.brand }}
-        </p>
+          RogerGraham<span class="text-blue-700 dark:text-sky-400">.fi</span>
+        </a>
       </div>
     </div>
 
-    <div class="relative hidden md:flex w-full" data-desktop-nav>
-      <ul class="flex w-full flex-row items-center justify-center gap-2 text-sm leading-4 font-medium text-gray-500">
+    <div class="relative hidden md:flex md:w-auto" data-desktop-nav>
+      <ul class="flex items-center justify-end gap-1 text-sm leading-4 font-medium">
         {{- range $links }}
-          <li class="rg-navitem-enter h-3/4 flex items-center justify-center relative">
+          <li class="rg-navitem-enter flex items-center justify-center relative">
             <a
               href="{{ .hash }}"
               data-section-link="{{ .name }}"
               data-active-class="{{ $activeCls }}"
               data-inactive-class="{{ $inactiveCls }}"
               {{ if eq .name "Home" }}aria-current="true"{{ end }}
-              class="flex w-full items-center justify-center px-3 py-3 transition relative rounded-full {{ if eq .name "Home" }}{{ $activeCls }}{{ else }}{{ $inactiveCls }}{{ end }}"
+              class="flex items-center justify-center px-3 py-2 transition-[color,background-color,opacity] duration-200 ease-out relative rounded-full {{ if eq .name "Home" }}{{ $activeCls }}{{ else }}{{ $inactiveCls }}{{ end }}"
             >
               {{ .name }}
               <span
-                class="absolute inset-0 -z-10 rounded-full gradientActiveMenuItem shadow-light-mode dark:shadow-dark-mode transition-opacity duration-200"
+                class="absolute inset-0 -z-10 rounded-full gradientActiveMenuItem shadow-light-mode dark:shadow-dark-mode transition-opacity duration-200 ease-out"
                 aria-hidden="true"
                 data-desktop-pill
                 {{ if ne .name "Home" }}hidden{{ end }}
@@ -59,8 +60,7 @@
   </nav>
 </header>
 
-{{- /* Mobile drawer (replaces shadcn Sheet / Radix Dialog). Kept outside <header> so
-       it stacks like the Radix portal did: above the page, below the navbar. */}}
+{{- /* Mobile drawer. Kept outside <header> so it stacks above the page, below the navbar. */ -}}
 <div id="mobile-drawer-overlay" class="fixed inset-0 z-50 bg-black/80" hidden></div>
 <div
   id="mobile-drawer"
@@ -68,7 +68,7 @@
   aria-modal="true"
   aria-label="{{ T "mobileNavigation" }}"
   tabindex="-1"
-  class="ks-glass fixed z-50 gap-4 p-6 shadow-xl transition ease-in-out inset-y-0 right-0 sm:max-w-sm w-[300px] sm:w-[400px] h-fit pt-[5.5rem] rounded-sm"
+  class="ks-glass fixed z-50 gap-4 p-6 shadow-xl transition-transform duration-200 ease-out inset-y-0 right-0 sm:max-w-sm w-[300px] sm:w-[400px] h-fit pt-[5.5rem] rounded-sm"
   hidden
 >
   <nav class="flex flex-col space-y-4" aria-label="{{ T "mobileNavigation" }}">
@@ -80,7 +80,7 @@
         data-active-class="{{ $activeCls }}"
         data-inactive-class="{{ $inactiveCls }}"
         {{ if eq .name "Home" }}aria-current="true"{{ end }}
-        class="flex w-full items-center justify-center px-3 py-3 transition relative rounded-lg {{ if eq .name "Home" }}{{ $activeCls }}{{ else }}{{ $inactiveCls }}{{ end }}"
+        class="flex w-full items-center justify-center px-3 py-3 transition-[color,background-color,opacity] duration-200 ease-out relative rounded-lg {{ if eq .name "Home" }}{{ $activeCls }}{{ else }}{{ $inactiveCls }}{{ end }}"
       >
         {{ .name }}
         <span

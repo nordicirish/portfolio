@@ -1,16 +1,13 @@
-{{- /* Port of components/intro-components/* */ -}}
+{{- /* Opening Hero / Intro section. */ -}}
 {{- $site := hugo.Data.site -}}
-<section id="Home" data-spy-section data-desktop-threshold="0.5" class="mb-28 sm:mb-32 text-center scroll-mt-[100rem] w-full">
+<section id="Home" data-spy-section data-desktop-threshold="0.5" class="mb-24 sm:mb-28 text-center scroll-mt-[100rem] w-full max-w-[54rem] mx-auto">
   <div class="rg-intro flex flex-col items-center justify-center gap-6">
     {{/* ProfileImage */}}
     <div class="rg-intro-child" style="--rg-delay: 0s">
-      <div class="flex flex-col justify-center items-center relative">
-        <div
-          class="absolute rounded-full w-44 h-44 bg-blue-100 ring-2 ring-blue-600/20 shadow-md dark:bg-[#132238] dark:ring-sky-400/35 dark:shadow-[0_0_28px_rgba(56,189,248,0.16)] z-1"
-        ></div>
+      <div class="rg-portrait-frame relative h-36 w-36 sm:h-44 sm:w-44 rounded-3xl overflow-hidden mx-auto">
         {{- with resources.Get (printf "images/%s" $site.profileImage) }}
-          {{- $x1 := .Resize "176x webp q92" }}
-          {{- $x2 := .Resize "352x webp q92" }}
+          {{- $x1 := .Resize "176x webp q82" }}
+          {{- $x2 := .Resize "352x webp q82" }}
           <img
             src="{{ $x1.RelPermalink }}"
             srcset="{{ $x1.RelPermalink }} 1x, {{ $x2.RelPermalink }} 2x"
@@ -19,61 +16,66 @@
             height="176"
             fetchpriority="high"
             decoding="async"
-            class="h-44 w-44 rounded-full z-2 relative"
+            class="h-full w-full object-cover dark:brightness-[0.94] dark:contrast-[1.04] dark:saturate-[0.92]"
           />
         {{- end }}
+        <span class="rg-portrait-vignette" aria-hidden="true"></span>
       </div>
     </div>
 
     {{/* IntroText */}}
-    <div class="rg-intro-child" style="--rg-delay: 0.2s">
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight !leading-[1.18] text-slate-900 dark:text-white">{{ $site.intro.heading }}</h1>
-      <p class="max-w-[42rem] mx-auto mt-4 mb-2 px-4 text-lg font-medium !leading-relaxed text-slate-700 dark:text-slate-300 sm:text-xl">
+    <div class="rg-intro-child" style="--rg-delay: 0.15s">
+      <h1 class="rg-h1 max-w-[46rem] mx-auto text-slate-900 dark:text-white">{{ $site.intro.heading }}</h1>
+      <p class="rg-body mt-5 mx-auto text-center text-slate-700 dark:text-slate-300">
         {{ $site.intro.html | safeHTML }}
       </p>
     </div>
 
-    {{/* IntroLinks */}}
+    {{/* IntroLinks: one primary CTA + restrained inline links */}}
     <div
-      class="rg-intro-child flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 text-sm sm:text-lg font-medium"
-      style="--rg-delay: 0.4s"
+      class="rg-intro-child flex flex-wrap items-center justify-center gap-5 sm:gap-6 mt-1"
+      style="--rg-delay: 0.3s"
     >
       <a
-        href="#Contact"
-        data-section-link-trigger="Contact"
-        aria-label="{{ T "contactMeAria" }}"
-        class="group flex items-center gradientLink justify-center gap-2 rounded-lg outline-none focus-visible:scale-[1.03] hover:scale-[1.04] active:scale-[1.01] transition-transform duration-200 ease-out text-white h-11 sm:h-[3.2rem] px-5 w-56 sm:w-auto shadow-lg dark:shadow-md"
+        href="#Projects"
+        data-section-link-trigger="Projects"
+        aria-label="{{ T "viewProjectsAria" }}"
+        class="group inline-flex items-center justify-center gap-2 gradientLink rounded-lg text-white h-12 px-6 text-base font-semibold shadow-lg dark:shadow-md transition-[background-color,transform] duration-200 ease-out hover:-translate-y-0.5 focus-visible:scale-[1.02]"
       >
-        <span class="flex gap-2 items-center">
-          {{ T "contactMeHere" }}
-          {{ partial "icons/BsArrowRight.html" (dict "class" "w-4 h-4 sm:w-6 sm:h-6 opacity-80 group-hover:translate-x-1 transition mt-[0.125rem]") }}
-        </span>
+        <span>{{ T "viewProjectsHere" }}</span>
+        {{ partial "icons/BsArrowRight.html" (dict "class" "w-4 h-4 opacity-90 transition-transform duration-200 ease-out group-hover:translate-x-1") }}
       </a>
 
-      <a
-        class="lightGradientLink group flex items-center justify-center gap-2 rounded-lg focus-visible:scale-[1.03] hover:scale-[1.04] text-blue-700 hover:text-blue-900 active:scale-[1.01] transition-transform duration-200 ease-out cursor-pointer dark:text-sky-300 dark:hover:text-sky-200 w-56 sm:w-[3.2rem] h-11 sm:h-[3.2rem] px-4 shadow-md"
-        href="{{ $site.social.linkedin }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="{{ T "linkedInAria" }}"
-      >
-        <span class="block sm:hidden">{{ T "connectLinkedIn" }}</span>
-        <span class="flex items-center">
-          {{ partial "icons/BsLinkedin.html" (dict "class" "w-4 h-4 sm:w-6 sm:h-6 opacity-95") }}
-        </span>
-      </a>
-      <a
-        class="lightGradientLink group flex items-center justify-center gap-2 rounded-lg focus-visible:scale-[1.03] hover:scale-[1.04] text-blue-700 hover:text-blue-900 active:scale-[1.01] transition-transform duration-200 ease-out cursor-pointer dark:text-sky-300 dark:hover:text-sky-200 w-56 sm:w-[3.2rem] h-11 sm:h-[3.2rem] px-4 shadow-md"
-        href="{{ $site.social.github }}"
-        aria-label="{{ T "gitHubAria" }}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="block sm:hidden">{{ T "checkGitHub" }}</span>
-        <span class="flex items-center">
-          {{ partial "icons/FaGithubSquare.html" (dict "class" "w-[1.14rem] h-[1.14rem] sm:w-[1.71rem] sm:h-[1.71rem] opacity-95") }}
-        </span>
-      </a>
+      <div class="flex items-center gap-5 text-sm font-medium">
+        <a
+          href="#Contact"
+          data-section-link-trigger="Contact"
+          aria-label="{{ T "contactMeAria" }}"
+          class="text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-sky-300 underline underline-offset-4 transition-colors duration-200"
+        >
+          {{ T "contactShort" }}
+        </a>
+        <a
+          href="{{ $site.social.github }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="{{ T "gitHubAria" }}"
+          class="inline-flex items-center gap-1.5 text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-300 transition-colors duration-200"
+        >
+          {{ partial "icons/FaGithubSquare.html" (dict "class" "w-4 h-4 opacity-90") }}
+          <span>GitHub</span>
+        </a>
+        <a
+          href="{{ $site.social.linkedin }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="{{ T "linkedInAria" }}"
+          class="inline-flex items-center gap-1.5 text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-300 transition-colors duration-200"
+        >
+          {{ partial "icons/BsLinkedin.html" (dict "class" "w-4 h-4 opacity-90") }}
+          <span>LinkedIn</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
