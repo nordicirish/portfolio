@@ -4,7 +4,7 @@
   description: A human-supervised investing dashboard powered by a multi-agent AI Council. Deterministic Python analytics, live risk alerts, and FinBERT SEC filing scans on Colab GPUs brief the owner, who keeps final control over every decision.
   tags: [Gemini API, Agentic AI, Python, FastAPI, Google Colab, JavaScript]
   image: council_copilot.png
-  github: https://github.com/nordicirish/gemini_cli_subagent_system
+  github: https://github.com/nordicirish/council-copilot
 - title: Stock Dashboard
   tier: primary
   description: Full-stack equity search and watchlist app pairing Zod-validated data pipelines with OpenAI-generated ticker briefs and PostgreSQL persistence.
